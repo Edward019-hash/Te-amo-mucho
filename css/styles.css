@@ -1,0 +1,202 @@
+/* ============================================
+   ESTILO EDWARD-NIGHT - CON FIRMA
+   ============================================ */
+
+:root {
+    --neon-purple: #bf00ff;
+    --neon-cyan: #00ffff;
+    --neon-pink: #ff00ff;
+    --bg-dark: #0a0a0a;
+}
+
+/* ==========================================
+   FIRMA EDWARD-NIGHT (NUEVO)
+   ========================================== */
+.firma-edward {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--neon-purple);
+    border-radius: 12px;
+    padding: 12px 30px;
+    box-shadow: 0 0 30px var(--neon-purple), inset 0 0 20px rgba(191, 0, 255, 0.2);
+    animation: bordeNeon 2s infinite;
+    text-align: center;
+}
+
+.firma-edward .texto {
+    color: var(--neon-purple);
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 0 0 20px var(--neon-purple), 0 0 40px var(--neon-purple);
+    letter-spacing: 2px;
+}
+
+.firma-edward .icono {
+    display: inline-block;
+    animation: girar 4s linear infinite;
+    color: var(--neon-pink);
+    font-size: 18px;
+    margin-right: 8px;
+}
+
+@keyframes bordeNeon {
+    0%, 100% { 
+        border-color: var(--neon-purple); 
+        box-shadow: 0 0 30px var(--neon-purple); 
+    }
+    50% { 
+        border-color: var(--neon-cyan); 
+        box-shadow: 0 0 50px var(--neon-cyan); 
+    }
+}
+
+@keyframes girar {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ==========================================
+   TUS ESTILOS ORIGINALES (sin cambios)
+   ========================================== */
+
+/* Efecto bloom */
+.efecto-bloom {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(191, 0, 255, 0.1), transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+    animation: pulsoBloom 4s ease-in-out infinite;
+}
+
+@keyframes pulsoBloom {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Terminal */
+.terminal {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    font-family: 'Courier New', monospace;
+    color: var(--neon-cyan);
+    font-size: 14px;
+    z-index: 10;
+    background: rgba(10, 10, 10, 0.7);
+    backdrop-filter: blur(5px);
+    padding: 15px 20px;
+    border-radius: 8px;
+    border-left: 3px solid var(--neon-purple);
+    box-shadow: 0 0 20px rgba(191, 0, 255, 0.2);
+    text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* Love container */
+.love-container {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    font-size: 2rem;
+    color: var(--neon-pink);
+    text-shadow: 0 0 30px var(--neon-pink);
+    animation: flotar 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateX(-50%) translateY(0px); }
+    50% { transform: translateX(-50%) translateY(-15px); }
+}
+
+/* Texto central */
+.centro {
+    color: #e0e0e0;
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-shadow: 0 0 30px var(--neon-purple);
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    background: rgba(10, 10, 10, 0.5);
+    padding: 30px 60px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(191, 0, 255, 0.3);
+}
+
+.centro span {
+    color: var(--neon-pink);
+    display: inline-block;
+    animation: latido 1s ease-in-out infinite;
+}
+
+@keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}
+
+.hidden-image {
+    display: none !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--neon-purple);
+    border-radius: 10px;
+    box-shadow: 0 0 20px var(--neon-purple);
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::selection {
+    background: var(--neon-purple);
+    color: #fff;
+    text-shadow: 0 0 20px var(--neon-purple);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .firma-edward {
+        bottom: 20px;
+        padding: 10px 20px;
+    }
+    
+    .firma-edward .texto {
+        font-size: 16px;
+    }
+    
+    .terminal {
+        top: 10px;
+        left: 10px;
+        font-size: 11px;
+        padding: 10px 15px;
+    }
+    
+    .love-container {
+        font-size: 1.5rem;
+        bottom: 80px;
+    }
+    
+    .centro {
+        font-size: 1.5rem;
+        padding: 20px 30px;
+    }
+}
